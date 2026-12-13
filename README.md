@@ -1,0 +1,61 @@
+# over-and-out
+
+**A Claude Code skill that closes a session with nothing lost.**
+
+Say "over and out" and the session saves itself: a session log, the live context file the next session boots from, a compressed boot digest, every open task on your task board, memory updates, and a clean commit + push. Then it tells you what it saved, so you know it is safe to close the window.
+
+Page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/?utm_source=github&utm_medium=readme)
+
+## Why
+
+Claude Code sessions end badly by default. The context fills up, you close the window, and the decisions, corrections and half-finished threads from the last two hours exist only in a chat you will never reopen. The next session starts blind and you spend the first ten minutes reconstructing your own state.
+
+over-and-out is the end-of-session routine I run on every session of my own AI-run business. Since May 2026 it has closed 500+ sessions. The numbers that matter:
+
+| | Before | After |
+|---|---|---|
+| Session state lost at close | whatever was still in chat | nothing - log, context, memory, tasks all written |
+| Boot payload injected at every session start | 39.6KB | 17.3KB (-56%) via the compressed digest |
+| Live context file | grew to 118KB / 70 bullets, items 5 months old | hard cap 40KB, retire sweep every close |
+| Tasks that lived only in chat | common | zero - the task board is filed before the commit |
+
+## What it does
+
+On "over and out", "wrap up", "close the session":
+
+1. **Reviews what actually happened** - `git status` + `git log`, not memory.
+2. **Writes a session log** - one markdown file per session: what was done, decided, learned, left open. Persists any chat-only deliverable to disk first.
+3. **Updates the live context file and retires what is done** - finished items move verbatim to an append-only shipped log, so the file the next session reads stays under 40KB.
+4. **Regenerates the boot digest** - a ≤14KB compression of the context file that a SessionStart hook injects on the next boot.
+5. **Files every open task on your task board** - closes what was finished, files what needs you, what needs the assistant, what needs a specialist agent. Never skipped, even on a trivial session.
+6. **Updates memory** - corrections and durable decisions go to behavior files the next session actually reads, not just the log. A pattern seen 3 times gets promoted to the core instructions.
+7. **Commits by explicit path and pushes** - never `git add -A`. Verifies the push succeeded before saying so.
+8. **Schedules the continuation** if work is unfinished - a calendar event whose description is the exact prompt to paste to resume.
+9. **Reports back** in 4-6 lines, each one verified.
+
+It also ships a **rationalization table**: the nine excuses an assistant uses to skip a step ("small session, the log can wait", "the auto-commit will pick it up", "I already summarized in chat") and why each one is wrong. This is the part that makes it actually run.
+
+## Install
+
+```bash
+git clone https://github.com/liranror/over-and-out.git
+mkdir -p ~/.claude/skills
+cp -r over-and-out ~/.claude/skills/over-and-out
+```
+
+Or per project: copy it into `<repo>/.claude/skills/over-and-out/`.
+
+Then open `SKILL.md` and fill the **"Adapt these paths first"** table once: where your session logs live, your live context file, your digest, your task board. The skill assumes a markdown knowledge base kept in git. If you don't have a boot hook that injects a digest yet, skip step 3b until you do - the rest works on its own.
+
+## What it assumes
+
+- A git repo that holds your notes / knowledge base in markdown.
+- A single live "what's going on" file that each session reads first (`working.md` here).
+- A task board you plan from - Notion, Linear, a markdown file. Any of them works; the rule is that it is the single source of truth.
+- Optional: a SessionStart hook that injects `boot-digest.md`. Without it, step 3b is a no-op.
+
+## Who made this
+
+[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code; I run my business through Claude Code and a markdown vault, and this skill is how every one of those sessions ends.
+
+MIT licensed. Issues and PRs welcome.
