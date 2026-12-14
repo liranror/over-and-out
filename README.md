@@ -10,7 +10,7 @@ Page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/?utm_source=gi
 
 Claude Code sessions end badly by default. The context fills up, you close the window, and the decisions, corrections and half-finished threads from the last two hours exist only in a chat you will never reopen. The next session starts blind and you spend the first ten minutes reconstructing your own state.
 
-over-and-out is the end-of-session routine I run on every session of my own AI-run business. Since May 2026 it has closed 500+ sessions. The numbers that matter:
+over-and-out is the end-of-session routine I run on every session of my own AI-run business. It has closed 500+ sessions in six months. The numbers that matter:
 
 | | Before | After |
 |---|---|---|
