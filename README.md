@@ -4,7 +4,7 @@
 
 Say "over and out" and the session saves itself: a session log, the live context file the next session boots from, a compressed boot digest, every open task on your task board, memory updates, and a clean commit + push. Then it tells you what it saved, so you know it is safe to close the window.
 
-Page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/?utm_source=github&utm_medium=readme)
+Page: [liran.ai/resources/overnout](https://liran.ai/resources/overnout/?utm_source=github&utm_medium=readme)
 
 ## Why
 
