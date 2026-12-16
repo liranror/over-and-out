@@ -10,7 +10,7 @@ Page: [liran.ai/resources/overnout](https://liran.ai/resources/overnout/?utm_sou
 
 Claude Code sessions end badly by default. The context fills up, you close the window, and the decisions, corrections and half-finished threads from the last two hours exist only in a chat you will never reopen. The next session starts blind and you spend the first ten minutes reconstructing your own state.
 
-over-and-out is the end-of-session routine I run on every session of my own AI-run business. It has closed 500+ sessions in six months. The numbers that matter:
+over-and-out is the end-of-session routine I run on the working sessions of my own AI-run business. It has closed 500+ sessions in six months. The numbers that matter:
 
 | | Before | After |
 |---|---|---|
@@ -56,6 +56,6 @@ Then open `SKILL.md` and fill the **"Adapt these paths first"** table once: wher
 
 ## Who made this
 
-[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code; I run my business through Claude Code and a markdown vault, and this skill is how every one of those sessions ends.
+[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code; I run my business through Claude Code and a markdown vault, and this skill is how I close my working sessions.
 
 MIT licensed. Issues and PRs welcome.
