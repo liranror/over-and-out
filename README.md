@@ -2,7 +2,7 @@
 
 **A Claude Code skill that closes a session with nothing lost.**
 
-Say "over and out" and the session saves itself: a session log, the live context file the next session boots from, a compressed boot digest, every open task on your task board, memory updates, and a clean commit + push. Then it tells you what it saved, so you know it is safe to close the window.
+Say "over and out" and the session saves itself: a session log, the live context file the next session boots from, a compressed boot digest, every open task on your task board, memory updates, and a clean commit + push. Then it tells you what is still open and what is waiting on you, so you know it is safe to close the window.
 
 Page: [liran.ai/resources/overnout](https://liran.ai/resources/overnout/?utm_source=github&utm_medium=readme)
 
@@ -27,13 +27,13 @@ On "over and out", "wrap up", "close the session":
 2. **Writes a session log** - one markdown file per session: what was done, decided, learned, left open. Persists any chat-only deliverable to disk first.
 3. **Updates the live context file and retires what is done** - finished items move verbatim to an append-only shipped log, so the file the next session reads stays under 40KB.
 4. **Regenerates the boot digest** - a ≤14KB compression of the context file that a SessionStart hook injects on the next boot.
-5. **Files every open task on your task board** - closes what was finished, files what needs you, what needs the assistant, what needs a specialist agent. Never skipped, even on a trivial session.
-6. **Updates memory** - corrections and durable decisions go to behavior files the next session actually reads, not just the log. A pattern seen 3 times gets promoted to the core instructions.
-7. **Commits by explicit path and pushes** - never `git add -A`. Verifies the push succeeded before saying so.
-8. **Schedules the continuation** if work is unfinished - a calendar event whose description is the exact prompt to paste to resume.
-9. **Reports back** in 4-6 lines, each one verified.
+5. **Files every open task on your task board** - closes what was finished, files what needs you, what needs the assistant, what needs a specialist agent. Follow-ups and reminders go to the context file and the calendar, so the board stays short. Never skipped, even on a trivial session.
+6. **Updates memory** - corrections go to the assistant's own memory (Claude Code's auto memory, or a file you pick), durable decisions to a decision log, each with its why. A pattern seen 3 times gets promoted to the core instructions.
+7. **Schedules the continuation** if work is unfinished - a calendar event whose description is the exact prompt to paste to resume.
+8. **Commits by explicit path and pushes** - never `git add -A`.
+9. **Verifies, then reports back** in a few lines: what is still open, what is waiting on you, and anything that failed.
 
-It also ships a **rationalization table**: the nine excuses an assistant uses to skip a step ("small session, the log can wait", "the auto-commit will pick it up", "I already summarized in chat") and why each one is wrong. This is the part that makes it actually run.
+The whole skill is one file of about 6KB.
 
 ## Install
 
@@ -45,13 +45,13 @@ cp -r over-and-out ~/.claude/skills/over-and-out
 
 Or per project: copy it into `<repo>/.claude/skills/over-and-out/`.
 
-Then open `SKILL.md` and fill the **"Adapt these paths first"** table once: where your session logs live, your live context file, your digest, your task board. The skill assumes a markdown knowledge base kept in git. If you don't have a boot hook that injects a digest yet, skip step 3b until you do - the rest works on its own.
+Then open `SKILL.md` and fill the **"Adapt these paths first"** table once: where your session logs live, your live context file, your digest, where lessons go, your task board. The skill assumes a markdown knowledge base kept in git. If you don't have a boot hook that injects a digest yet, skip step 3b until you do - the rest works on its own.
 
 ## What it assumes
 
 - A git repo that holds your notes / knowledge base in markdown.
 - A single live "what's going on" file that each session reads first (`working.md` here).
-- A task board you plan from - Notion, Linear, a markdown file. Any of them works; the rule is that it is the single source of truth.
+- A task board you plan from - Notion, Linear, a markdown file. Any of them works; the rule is that anything a person or an agent has to do lives there.
 - Optional: a SessionStart hook that injects `boot-digest.md`. Without it, step 3b is a no-op.
 
 ## Who made this
